@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+data/
+testreport.json
+report.json
+*.md
+index.html
+receiver.py
+send_report.py
+test-results*
