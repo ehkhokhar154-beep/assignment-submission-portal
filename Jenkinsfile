@@ -4,6 +4,8 @@ pipeline {
     environment {
         IMAGE_NAME = "assignment-portal"
         PORTAL_URL = "http://localhost:5000/health"
+        DOCKER_HOST = "npipe:////./pipe/dockerDesktopLinuxEngine"
+        DOCKER_CONFIG = "C:\\Users\\Dell 8th\\.docker"
         PATH = "C:\\Users\\Dell 8th\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
