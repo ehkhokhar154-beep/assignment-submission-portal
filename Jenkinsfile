@@ -61,6 +61,34 @@ pipeline {
             }
         }
 
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    powershell '''
+                        $sha = (git rev-parse --short HEAD).Trim()
+                        $repoImage = "${env:DOCKER_USER}/assignment-submission-portal"
+                        $tmpCfg = Join-Path $env:WORKSPACE ".docker_tmp_${env:BUILD_NUMBER}"
+                        New-Item -ItemType Directory -Force -Path $tmpCfg | Out-Null
+                        $env:DOCKER_CONFIG = $tmpCfg
+                        try {
+                            $env:DOCKER_PASS | docker login -u $env:DOCKER_USER --password-stdin
+                            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                            docker tag "${env:IMAGE_NAME}:${env:BUILD_NUMBER}" "${repoImage}:${sha}"
+                            docker tag "${env:IMAGE_NAME}:${env:BUILD_NUMBER}" "${repoImage}:latest"
+                            docker push "${repoImage}:${sha}"
+                            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                            docker push "${repoImage}:latest"
+                            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                            Write-Output "Docker Hub Image URL: https://hub.docker.com/r/${env:DOCKER_USER}/assignment-submission-portal/tags"
+                        } finally {
+                            docker logout 2>$null | Out-Null
+                            Remove-Item -Recurse -Force $tmpCfg 2>$null
+                        }
+                    '''
+                }
+            }
+        }
+
         stage('Deploy') {
             steps {
                 powershell '''
