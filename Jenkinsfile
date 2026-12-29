@@ -4,6 +4,7 @@ pipeline {
     environment {
         IMAGE_NAME = "assignment-portal"
         PORTAL_URL = "http://localhost:5000/health"
+        PATH = "C:\\Users\\Dell 8th\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
@@ -102,8 +103,9 @@ pipeline {
         always {
             junit allowEmptyResults: true, testResults: 'test-results/*.xml'
             powershell '''
-                docker rm -f "portal-docker-test-${env:BUILD_NUMBER}" 2>$null | Out-Null
-                docker rm -f "portal-compose-test-${env:BUILD_NUMBER}" 2>$null | Out-Null
+                docker rm -f "portal-docker-test-${env:BUILD_NUMBER}" 2>$null
+                docker rm -f "portal-compose-test-${env:BUILD_NUMBER}" 2>$null
+                exit 0
             '''
         }
     }
