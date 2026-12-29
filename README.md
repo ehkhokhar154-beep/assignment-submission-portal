@@ -93,8 +93,5 @@ The `Jenkinsfile` defines the following stages in order:
 
 Post-build actions publish JUnit XML reports (`test-results/*.xml`) and clean up temporary test containers on every run (passing or failing).
 
-### Docker Hub Image URL (Bonus 1)
-`https://hub.docker.com/r/khokhar12345/assignment-submission-portal`
-
-### Health Check Endpoint (Bonus 2)
+### Health Check Endpoint (Bonus)
 The portal exposes `GET /health` returning `{"status": "ok"}` (`200 OK`). Jenkins verifies both Docker container health status and HTTP `200` response in the final `Health Check` stage.
