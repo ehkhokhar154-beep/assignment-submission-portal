@@ -63,7 +63,7 @@ def index():
         if not name or not reg_num or not title or not url:
             error = "All fields are required, including Registration Number."
         elif not URL_REGEX.match(url):
-            error = "Invalid submission URL format."
+            error = "Bad URL."  # Intentional defect for CI failure demo
         else:
             submissions.append({
                 'name': name,
